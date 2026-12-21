@@ -21,7 +21,7 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="brand.css">
-<link rel="stylesheet" href="blog.css?v=retail1">
+<link rel="stylesheet" href="blog.css?v=cost1">
 <link rel="stylesheet" href="inquiry.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://makeup-tools.com/international-beauty-tool-inquiries.html#webpage","url":"https://makeup-tools.com/international-beauty-tool-inquiries.html","name":"Wholesale Beauty Tools for US, UK & EU Buyers | MAKEUP TOOLS","description":"Prepare a wholesale quote request for brushes, lashes or sponges. Compare samples, packaging and shipping details for the United States, UK and European Union.","inLanguage":"en","about":["international beauty buyers","false lashes","makeup brushes","beauty tools"],"isPartOf":{"@id":"https://makeup-tools.com/#website"},"publisher":{"@id":"https://makeup-tools.com/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://makeup-tools.com/"},{"@type":"ListItem","position":2,"name":"International buyer inquiries"}]}]}</script>
 <meta name="twitter:image" content="https://makeup-tools.com/hero.webp">
@@ -39,6 +39,7 @@
 <h1>Wholesale beauty tools for US, UK &amp; EU buyers</h1>
 <p class="lede">Request a sample or compare wholesale quotes for makeup brushes, lashes and sponges. Tell us how you sell the product, how many packs you need per style and where they will go.</p>
 <p>MAKEUP TOOLS is an English-language product showcase and inquiry website. Start a WhatsApp conversation in English or Chinese, then share the details that matter for your particular product project.</p>
+<p><a class="buyer-guide-link" href="#cost">Compare quotes with the cost-per-pack calculator ↓</a></p>
 <h2>What should I include for my market?</h2>
 <p>Choose an example below and edit it in WhatsApp. For other destinations, use the general inquiry at the end of this guide.</p>
 <section class="market-brief" id="us"><h3>United States</h3><p>For a US online store, include the ship-to city, state and ZIP code. If a fulfillment center receives your stock, share its carton-label instructions. Ask for the packed weight and dimensions in both US and metric units so you can check your shipping costs.</p><a class="buyer-guide-link" href="https://wa.me/8615079210251?text=Hello%20MAKEUP%20TOOLS%2C%20Please%20quote%20a%20five-brush%20set%20for%20a%20US%20online%20store%20in%20USD%20if%20available.%20Can%20you%20confirm%20the%20pouch%20dimensions%2C%20units%20per%20carton%20and%20sample%20shipping%20cost%3F%0ACity%2C%20state%20and%20ZIP%3A%20%0AQuantity%20per%20style%3A%20%0ATarget%20delivery%20date%3A%20" target="_blank" rel="noopener">Edit a US inquiry on WhatsApp ↗</a></section>
@@ -59,10 +60,27 @@
 <h2>How should I compare international quotes?</h2>
 <p>Ask for the same delivery point and currency on each quote. Separate the price of the packed goods from freight, setup fees and any charges excluded from the offer. Confirm whether the timing starts at payment, artwork approval or sample approval.</p>
 <p>For example, if you need 250 boxes of two makeup sponges, request a quote for 500 sponges packed in 250 boxes. Ask for the carton count, dimensions and gross weight so you can compare shipping options for the same order.</p>
+<section id="cost" aria-labelledby="cost-title">
+<h2 id="cost-title">How much does each retail pack cost?</h2>
+<p>Add the packed goods total, freight and any separate charges, then divide by the number of packs you can sell. For example, paid costs of 960 plus 120 in freight and 40 in setup fees across 200 packs come to 5.60 per pack.</p>
+<p>Use one currency throughout. Include only costs missing from the goods total. The calculator does not convert currencies or estimate duties and taxes.</p>
+<div id="pack-cost" hidden>
+<div class="cost-grid">
+<label>Quote currency<select id="money"><option>USD</option><option>GBP</option><option>EUR</option></select></label>
+<label>Retail packs<input id="packs" type="number" min="1" step="1" inputmode="numeric" placeholder="200"></label>
+<label>Packed goods total<input id="goods" type="number" min="0" step="0.01" inputmode="decimal" placeholder="960"></label>
+<label>Freight<input id="freight" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+<label>Other costs<input id="extras" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0"></label>
+<label>Items per pack<input id="units" type="number" min="1" step="1" inputmode="numeric" value="1"></label>
+</div>
+<output id="totals" aria-live="polite">Enter the pack count and goods total.</output>
+<small>Blank freight and other costs count as zero. Your figures stay in this browser.</small>
+</div></section>
+<script src="pack-cost.js" defer></script>
 <h2>A simple message to copy</h2>
 <p>“Hello MAKEUP TOOLS, I am an international buyer interested in [product category]. I am looking for [style, shape, material or function]. My expected quantity is [range]. I would like to discuss [samples / packaging / product details]. My destination country is [country]. Here are my references: [links or images].”</p>
 <div class="article-cta"><h2>Start your international inquiry</h2><p>WhatsApp opens with a ready-to-complete inquiry template. Add your product references and send only when the message looks right to you.</p><a class="button dark" href="https://wa.me/8615079210251?text=Hello%20MAKEUP%20TOOLS%2C%20I%20am%20an%20international%20buyer%20and%20would%20like%20to%20discuss%20beauty%20tools.%0A%0AProduct%3A%0AReferences%3A%0AQuantity%3A%0APackaging%3A%0ADestination%3A" target="_blank" rel="noopener">Send an inquiry on WhatsApp <span>↗</span></a></div>
-<div class="related"><h2>Helpful guides</h2><ul><li><a href="blog/how-to-choose-false-lashes-for-your-beauty-brand.html">How to choose false lashes for your beauty brand</a></li><li><a href="blog/makeup-brush-buying-guide.html">A practical makeup brush buying guide</a></li><li><a href="blog/beauty-tool-inquiry-checklist.html">The beauty-tool inquiry checklist</a></li></ul></div>
+<div class="related"><h2>Helpful guides</h2><ul><li><a href="about.html">How to check sample and order details</a></li><li><a href="packaging.html">Preview private label packaging</a></li><li><a href="blog/how-to-choose-false-lashes-for-your-beauty-brand.html">How to choose false lashes for your beauty brand</a></li><li><a href="blog/makeup-brush-buying-guide.html">A practical makeup brush buying guide</a></li><li><a href="blog/beauty-tool-inquiry-checklist.html">The beauty-tool inquiry checklist</a></li></ul></div>
 </main>
 <footer><div class="footer-bottom"><span>© 2026 MAKEUP TOOLS</span><span>BEAUTY TOOL GUIDES & INQUIRIES</span><a href="./">Back to home ↑</a></div></footer>
 </body>

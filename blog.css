@@ -20,3 +20,9 @@
 .product .product-title+p{font-size:13px;line-height:1.6}
 #inquiry-form label,#inquiry-form select{min-width:0;max-width:100%}
 @media(max-width:580px){#inquiry-form .form-row{grid-template-columns:1fr;gap:0}#inquiry-form :is(input,select,textarea){font-size:16px}.announcement a[href="#retail"]{display:block;width:max-content;margin:5px auto 0}}
+
+#pack-cost{background:#f1e6db;padding:clamp(16px,4vw,32px);margin:24px 0}
+.cost-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cost-grid label{font-size:14px;margin:0}.cost-grid :is(input,select){background:#fffaf5;padding:10px;font-size:16px;margin-top:5px}
+.cost-grid :focus{outline:2px solid #774034}#totals{display:block;border-top:1px solid #b89c8b;margin:22px 0 8px;padding-top:16px;font-weight:600}
+@media(max-width:440px){.cost-grid{grid-template-columns:1fr;gap:12px}}
