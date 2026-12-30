@@ -2,16 +2,37 @@
   const filters = [...document.querySelectorAll('.tools-filter')];
   const cards = [...document.querySelectorAll('.tools-card')];
   const count = document.querySelector('.tools-count');
-  for (const btn of filters) {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      for (const b of filters) b.setAttribute('aria-pressed', String(b === btn));
-      let n = 0;
-      for (const card of cards) {
-        card.hidden = f !== 'all' && card.dataset.group !== f;
-        if (!card.hidden) n++;
-      }
-      count.textContent = n + (n === 1 ? ' product style' : ' product styles');
-    });
+  const search = document.querySelector('#tools-search');
+  const more = document.querySelector('.tools-more');
+  const chunk = 18;
+  let active = 'all', term = '', limit = chunk;
+  const match = card => (active === 'all' || (active === 'new' ? card.dataset.new === 'true' : card.dataset.group === active)) && (!term || (card.id + ' ' + card.textContent).toLowerCase().includes(term));
+  function render() {
+    const matched = cards.filter(match);
+    const visible = new Set(matched.slice(0,limit));
+    cards.forEach(card => { card.hidden = !visible.has(card); });
+    const n = matched.length;
+    count.textContent = n === 0 ? 'No matching styles' : (n > limit ? 'Showing ' + limit + ' of ' : '') + n + (n === 1 ? ' product style' : ' product styles');
+    if (more) more.hidden = n <= limit;
   }
+  for (const btn of filters) btn.addEventListener('click', () => {
+    active = btn.dataset.filter; limit = chunk;
+    for (const b of filters) b.setAttribute('aria-pressed', String(b === btn));
+    render();
+  });
+  if (search) search.addEventListener('input', () => { term = search.value.trim().toLowerCase(); limit = chunk; render(); });
+  if (more) more.addEventListener('click', () => { limit += chunk; render(); });
+  function revealAnchor() {
+    const id = location.hash.slice(1);
+    const target = cards.find(card => card.id === id);
+    if (!target) return false;
+    active = 'all'; term = ''; if (search) search.value = '';
+    for (const b of filters) b.setAttribute('aria-pressed', String(b.dataset.filter === 'all'));
+    limit = Math.max(chunk, cards.indexOf(target) + 1);
+    render();
+    requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+    return true;
+  }
+  if (!revealAnchor()) render();
+  window.addEventListener('hashchange', revealAnchor);
 })();
