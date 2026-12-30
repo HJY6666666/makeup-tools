@@ -40,3 +40,6 @@
 @media(max-width:880px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.tools-hero{grid-template-columns:1fr;gap:24px;padding-top:48px}.tools-hero .side-note{max-width:580px}.tools-hero h1{margin-bottom:12px}.tools-info{padding:19px}}
 @media(max-width:570px){.tools-grid{grid-template-columns:1fr}.tools-card{max-width:100%}.tools-hero{padding:36px 0 28px}.tools-bottom{align-items:flex-start;flex-direction:column}.tools-info{padding:20px}.catalog-header{height:76px;padding:0 5%;gap:12px}.catalog-header .logo{font-size:17px}.catalog-header nav{display:none}.catalog-header .header-cta{font-size:14px;padding:10px 0}.tools-toolbar{padding-top:23px}}
 @media(prefers-reduced-motion:reduce){.tools-cta{transition:none}}
+
+/* Remaining original illustration tiles for second catalogue release. */
+.tools-visual .concept[data-cell="4"]{background-position:50% 50%}.tools-visual .concept[data-cell="6"]{background-position:0% 100%}.tools-visual .concept[data-cell="7"]{background-position:50% 100%}.tools-visual .concept[data-cell="8"]{background-position:100% 100%}
