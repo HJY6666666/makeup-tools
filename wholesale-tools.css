@@ -43,3 +43,6 @@
 
 /* Remaining original illustration tiles for second catalogue release. */
 .tools-visual .concept[data-cell="4"]{background-position:50% 50%}.tools-visual .concept[data-cell="6"]{background-position:0% 100%}.tools-visual .concept[data-cell="7"]{background-position:50% 100%}.tools-visual .concept[data-cell="8"]{background-position:100% 100%}
+
+/* Accessible buyer questions and related guides */
+.tools-buying{padding:58px 0 12px;border-bottom:1px solid var(--cat-line);scroll-margin-top:100px}.buying-heading{max-width:760px;margin-bottom:26px}.buying-heading h2{font-size:clamp(28px,4vw,43px);line-height:1.16;letter-spacing:-.8px;color:var(--cat-ink);margin:10px 0 12px}.buying-heading p{color:var(--cat-muted);font-size:16px}.buying-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px;margin-bottom:28px}.buying-grid article{background:#fffdf9;border:1px solid var(--cat-line);padding:22px;border-radius:12px}.buying-grid h3{font-size:20px;line-height:1.3;color:var(--cat-ink);margin:0 0 12px}.buying-grid p{font-size:15px;color:var(--cat-muted);line-height:1.65;margin:0 0 13px}.buying-grid a{font-weight:650;text-decoration:underline;text-underline-offset:3px;color:var(--cat-rose)}.tools-card{scroll-margin-top:110px}@media(max-width:650px){.buying-grid{grid-template-columns:1fr}.tools-buying{padding-top:36px}}
