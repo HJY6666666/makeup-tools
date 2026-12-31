@@ -24,6 +24,18 @@
   if (more) more.addEventListener('click', () => { limit += chunk; render(); });
   function revealAnchor() {
     const id = location.hash.slice(1);
+    const category = id.startsWith('category-') ? id.slice(9) : '';
+    if (category && ['care', 'storage'].includes(category)) {
+      const button = filters.find(b => b.dataset.filter === category);
+      if (button) {
+        active = category; term = ''; limit = chunk;
+        if (search) search.value = '';
+        for (const b of filters) b.setAttribute('aria-pressed', String(b === button));
+        render();
+        requestAnimationFrame(() => button.scrollIntoView({block:'center'}));
+        return true;
+      }
+    }
     const target = cards.find(card => card.id === id);
     if (!target) return false;
     active = 'all'; term = ''; if (search) search.value = '';
@@ -36,3 +48,4 @@
   if (!revealAnchor()) render();
   window.addEventListener('hashchange', revealAnchor);
 })();
+
